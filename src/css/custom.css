@@ -1,66 +1,104 @@
 ﻿/* ═══════════════════════════════════════════
-   SCAI 科创部 · Apple Design System
+   SCAI 科创部 · Premium Design System
+   Glassmorphism · Dark Theme · Bento Grid
    ═══════════════════════════════════════════ */
 
+/* ── Design Tokens ── */
 :root {
-  --a-white: #ffffff;
-  --a-black: #1d1d1f;
-  --a-gray-50: #f5f5f7;
-  --a-gray-100: #e8e8ed;
-  --a-gray-200: #d2d2d7;
-  --a-gray-300: #aeaeb2;
-  --a-gray-400: #86868b;
-  --a-gray-500: #6e6e73;
-  --a-blue: #0071e3;
-  --a-radius: 12px;
-  --a-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-hover: rgba(255,255,255,0.08);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255,255,255,0.6);
+  --text-tertiary: rgba(255,255,255,0.35);
+  --accent-1: #6366f1;
+  --accent-2: #8b5cf6;
+  --accent-3: #06b6d4;
+  --gradient-primary: linear-gradient(135deg,#6366f1,#8b5cf6);
+  --gradient-hero: linear-gradient(135deg,#0a0a0f 0%,#12121a 50%,#0f0a1a 100%);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 40px rgba(99,102,241,0.12);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition: 0.4s cubic-bezier(0.25,0.1,0.25,1);
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;
 }
 
+::selection { background: rgba(99,102,241,0.4); color: white; }
+
+/* ── Docusaurus Overrides ── */
 :root {
-  --ifm-color-primary: #0071e3;
-  --ifm-color-primary-dark: #006edb;
-  --ifm-color-primary-darker: #0066cc;
-  --ifm-color-primary-darkest: #0055aa;
-  --ifm-color-primary-light: #147ef5;
-  --ifm-color-primary-lighter: #268af7;
-  --ifm-color-primary-lightest: #4da2f9;
-  --ifm-code-font-size: 90%;
-  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
-  --ifm-heading-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  --ifm-color-primary: #818cf8;
+  --ifm-color-primary-dark: #6366f1;
+  --ifm-color-primary-darker: #4f46e5;
+  --ifm-color-primary-darkest: #4338ca;
+  --ifm-color-primary-light: #a5b4fc;
+  --ifm-color-primary-lighter: #c7d2fe;
+  --ifm-color-primary-lightest: #e0e7ff;
+  --ifm-background-color: var(--bg-primary);
+  --ifm-background-surface-color: var(--bg-secondary);
+  --ifm-font-color-base: var(--text-primary);
+  --ifm-heading-color: var(--text-primary);
+  --ifm-font-family-base: -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;
   --ifm-navbar-shadow: none;
-  --ifm-toc-border-color: var(--a-gray-100);
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.05);
+  --ifm-toc-border-color: var(--glass-border);
+  --ifm-footer-background-color: transparent;
+  --ifm-navbar-background-color: transparent;
 }
 
+/* ── Navbar ── */
 .navbar {
-  border-bottom: 1px solid var(--a-gray-100);
   backdrop-filter: saturate(180%) blur(20px);
-  background: rgba(255,255,255,0.8);
-  height: 52px;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(10,10,15,0.7);
+  border-bottom: 1px solid var(--glass-border);
+  height: 56px;
 }
-.navbar__brand { font-weight: 600; letter-spacing: -0.01em; }
-.navbar__link { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
-.navbar__items--right .navbar__link { font-size: 12px; }
+.navbar--fixed-top { position: sticky; }
+.navbar__brand { font-weight: 600; letter-spacing: -0.02em; color: var(--text-primary); }
+.navbar__link { font-size: 13px; font-weight: 500; color: var(--text-secondary); letter-spacing: -0.01em; }
+.navbar__link:hover, .navbar__link--active { color: var(--text-primary); }
+.navbar__logo { height: 24px; opacity: 0.9; }
 
+/* ── Docs Pages ── */
+.main-wrapper { background: var(--bg-primary); }
+.theme-doc-sidebar-container {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--glass-border);
+}
+.menu__link { font-size: 14px; color: var(--text-secondary); border-radius: var(--radius-sm); }
+.menu__link:hover { color: var(--text-primary); background: var(--glass-bg); }
+.menu__link--active { color: var(--text-primary); background: var(--glass-bg); font-weight: 600; }
+.breadcrumbs__link { color: var(--text-secondary); }
+.table-of-contents__link { color: var(--text-secondary); }
+.pagination-nav__link { border: 1px solid var(--glass-border); border-radius: var(--radius-md); background: var(--glass-bg); }
+.pagination-nav__link:hover { border-color: rgba(99,102,241,0.4); }
+
+/* ── Footer ── */
 .footer {
-  background: var(--a-gray-50);
-  color: var(--a-gray-400);
+  background: transparent;
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-secondary);
   font-size: 12px;
-  border-top: 1px solid var(--a-gray-100);
 }
-.footer__title { color: var(--a-gray-500); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.footer__title { color: var(--text-tertiary); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
 .footer__item { font-size: 13px; }
-.footer__link-item { color: var(--a-gray-500); }
-.footer__link-item:hover { color: var(--a-black); text-decoration: none; }
+.footer__link-item { color: var(--text-secondary); }
+.footer__link-item:hover { color: var(--text-primary); text-decoration: none; }
 
-.theme-doc-sidebar-container { border-right: 1px solid var(--a-gray-100); }
-.menu__link { font-size: 14px; font-weight: 500; color: var(--a-gray-500); }
-.menu__link--active { color: var(--a-black); font-weight: 600; }
-
-html { scroll-behavior: smooth; }
-::selection { background: var(--a-blue); color: white; }
+/* ── Code ── */
+.prism-code { background: var(--bg-secondary) !important; }
+.theme-code-block { border: 1px solid var(--glass-border); border-radius: var(--radius-md); }

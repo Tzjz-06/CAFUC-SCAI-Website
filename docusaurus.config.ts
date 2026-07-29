@@ -7,13 +7,10 @@ const config: Config = {
   tagline: '中国民用航空飞行学院 · 计算机科学与人工智能学院',
   favicon: 'img/favicon.ico',
   future: { v4: true },
-
   url: 'https://tzjz-06.github.io',
   baseUrl: '/CAFUC-SCAI-Website/',
-
   organizationName: 'Tzjz-06',
   projectName: 'CAFUC-SCAI-Website',
-
   onBrokenLinks: 'warn',
 
   i18n: {
@@ -37,7 +34,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    colorMode: { disableSwitch: true, respectPrefersColorScheme: true },
+    colorMode: { defaultMode: 'dark', disableSwitch: true, respectPrefersColorScheme: false },
     navbar: {
       title: 'SCAI 科创部',
       logo: { alt: 'SCAI', src: 'img/favicon.ico' },
@@ -52,7 +49,7 @@ const config: Config = {
       ],
     },
     footer: {
-      style: 'light',
+      style: 'dark',
       links: [
         {
           title: '文档',
@@ -75,16 +72,15 @@ const config: Config = {
           title: '关于',
           items: [
             { label: 'GitHub 仓库', href: 'https://github.com/Tzjz-06/CAFUC-SCAI-Website' },
-            { label: '知识库仓库', href: 'https://github.com/Tzjz-06/CAFUC-SCAI-InnoVaultLib' },
-            { label: 'CAFUC 官网', href: 'https://www.cafuc.edu.cn' },
+            { label: '知识库', href: 'https://github.com/Tzjz-06/CAFUC-SCAI-InnoVaultLib' },
+            { label: 'CAFUC', href: 'https://www.cafuc.edu.cn' },
           ],
         },
       ],
       copyright: `Copyright © ${new Date().getFullYear()} SCAI 科创部 · CAFUC`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: prismThemes.dracula,
     },
   } satisfies Preset.ThemeConfig,
 };
