@@ -38,7 +38,7 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
     if (!el) return;
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setVisible(true); obs.disconnect(); }
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: '0px 0px 50px 0px' });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
