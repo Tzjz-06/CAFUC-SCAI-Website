@@ -32,22 +32,22 @@ const container: React.CSSProperties = {
 /* ── Reveal on Scroll ── */
 function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setVisible(true); obs.disconnect(); }
-    }, { threshold: 0, rootMargin: '0px 0px 50px 0px' });
+    const obs = new IntersectionObserver(
+      ([entry]) => { setInView(entry.isIntersecting); },
+      { threshold: 0, rootMargin: '0px 0px 50px 0px' }
+    );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
   return (
     <div ref={ref} style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? 'translateY(0)' : 'translateY(30px)',
-      transition: `opacity 0.8s ease-out, transform 0.8s ease-out`,
-      transitionDelay: `${delay}ms`,
+      opacity: inView ? 1 : 0,
+      transform: inView ? 'translateY(0)' : 'translateY(24px)',
+      transition: `opacity 0.6s ease-out ${inView ? delay + 'ms' : '0ms'}, transform 0.6s ease-out ${inView ? delay + 'ms' : '0ms'}`,
     }}>
       {children}
     </div>
@@ -341,3 +341,5 @@ export default function Home(): ReactNode {
     </Layout>
   );
 }
+
+
