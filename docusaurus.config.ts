@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'SCAI 科创部',
   tagline: '中国民用航空飞行学院 · 计算机科学与人工智能学院',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.svg',
   future: { v4: true },
   url: 'https://tzjz-06.github.io',
   baseUrl: '/CAFUC-SCAI-Website/',
@@ -37,7 +37,7 @@ const config: Config = {
     colorMode: { defaultMode: 'dark', disableSwitch: true, respectPrefersColorScheme: false },
     navbar: {
       title: 'SCAI 科创部',
-      logo: { alt: 'SCAI', src: 'img/favicon.ico' },
+      logo: { alt: 'SCAI', src: 'img/logo.svg' },
       items: [
         { to: '/', label: '首页', position: 'left' },
         { to: '/resources', label: '资源下载', position: 'left' },
