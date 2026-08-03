@@ -1,92 +1,62 @@
-﻿
-# CAFUC SCAI 科创部知识库
+# CAFUC SCAI 科创部官网
 
-<p align="center">
-  <strong>中国民用航空飞行学院 · 计算机科学与人工智能学院 · 科创部</strong><br>
-  <em>技术沉淀 · 竞赛经验 · 项目文档 · 资源共享中心</em>
-</p>
+这是 CAFUC 计算机科学与人工智能学院科创部的 Docusaurus 官网仓库，用于承载部门介绍、资源下载入口、文档导航和知识库展示页面。
 
----
+## 这个仓库负责什么
 
-## 概览
+- 对外展示科创部信息与资源入口
+- 组织 Docusaurus 文档站点结构
+- 承载新成员指南、技术栈、竞赛专区和项目文档导航
+- 作为可发布的网站前端，而不是原始资料归档仓
 
-本仓库是 SCAI 科创部的统一知识库，用于：
+如果你要找原始文档资料、模板和知识沉淀仓，请看：
 
-- **沉淀技术文档** —— 前端、后端、AI、运维等方向的学习笔记与实践指南
-- **记录竞赛经验** —— 各赛事参赛复盘、获奖经验、避坑指南
-- **管理项目资产** —— 项目提案、设计文档、会议纪要、结项报告
-- **共享学习资源** —— 推荐课程、书籍、工具链、入门路线
-- **标准化流程** —— Git 协作规范、文档模板、代码审查 checklist
+- [CAFUC-SCAI-InnoVaultLib](https://github.com/Tzjz-06/CAFUC-SCAI-InnoVaultLib)
 
 ## 目录结构
 
-```
+```text
 .
-├── README.md                       # 仓库入口（你在这里）
-├── AGENTS.md                       # Codex AI 助手协作规则
-├── .gitignore
-├── docs/
-│   ├── index.md                    # 文档总导航
-│   ├── guides/                     # 入门与协作指南
-│   │   ├── new-member.md           # 新成员快速上手
-│   │   └── git-workflow.md         # Git 协作流程规范
-│   ├── competitions/               # 竞赛专区
-│   │   ├── index.md                # 竞赛总览与目录
-│   │   ├── experience/             # 参赛经验与复盘
-│   │   └── resources/              # 竞赛资料 & 往届作品
-│   ├── projects/                   # 项目文档
-│   │   ├── index.md                # 项目总览
-│   │   └── templates/              # 项目文档模板
-│   ├── tech-stack/                 # 技术栈文档
-│   │   ├── index.md
-│   │   ├── frontend/               # 前端方向
-│   │   ├── backend/                # 后端方向
-│   │   └── AI/                     # AI / 机器学习方向
-│   └── learning/                   # 学习路线与资源
-│       ├── index.md
-│       └── resources/
-├── templates/                      # 可复用的模板文件
-│   ├── project-proposal.md         # 项目立项书模板
-│   ├── meeting-minutes.md          # 会议纪要模板
-│   └── competition-report.md       # 竞赛总结报告模板
-└── resources/                      # 全局资源索引
-    ├── links.md                    # 有用链接
-    └── tools.md                    # 工具推荐
+├── docs/                  # Docusaurus 文档内容
+├── src/                   # 自定义页面与主题代码
+├── static/                # 静态资源
+├── docusaurus.config.ts   # 站点配置
+├── sidebars.ts            # 文档侧边栏
+└── README.md              # 仓库入口说明
 ```
 
-## 快速开始
+## 本地开发
 
-如果你是科创部新成员，请从 **[新成员指南](docs/guides/new-member.md)** 开始。
+需要 Node.js 20 或更高版本。
 
-想了解文档协作规范，阅读 **[Git 工作流](docs/guides/git-workflow.md)**。
+```bash
+npm install
+npm start
+```
 
-## 贡献指南
+默认开发地址：
 
-1. Fork 本仓库并 clone 到本地
-2. 新建分支：`git checkout -b docs/your-topic`
-3. 编写 / 修改文档
-4. 提交 PR，描述变更内容和原因
-5. 等待 Review 后合并
+`http://localhost:3000/CAFUC-SCAI-Website/`
 
-> 详细规范请阅读 [Git 协作流程](docs/guides/git-workflow.md)。
+## 常用命令
 
-## 行为准则
+```bash
+npm run start      # 本地开发
+npm run build      # 构建静态站点
+npm run serve      # 本地预览构建结果
+npm run typecheck  # TypeScript 检查
+```
 
-- 所有文档使用 **Markdown** 编写
-- 内容中英文均可，但保持全文一致
-- 代码示例应包含语言标注（如 `\`\`\`python`）
-- 图片请使用相对路径存放到 `docs/` 同级资源目录
-- 尊重他人知识产权，引用外部内容请注明来源
+## 文档入口
 
-## 维护
+- [文档总导航](docs/index.md)
+- [新成员快速上手](docs/guides/new-member.md)
+- [Git 协作流程](docs/guides/git-workflow.md)
+- [竞赛专区](docs/competitions/index.md)
+- [技术栈总览](docs/tech-stack/index.md)
 
-本仓库由 **SCAI 科创部** 维护。
+## 维护边界
 
-如有问题或建议，请通过 [Issues](https://github.com/Tzjz-06/CAFUC-SCAI-InnoVaultLib/issues) 或 [Discussions](https://github.com/Tzjz-06/CAFUC-SCAI-InnoVaultLib/discussions) 反馈。
-
----
-
-<p align="center">
-  <sub>Built with ❤️ by SCAI 科创部 · CAFUC</sub>
-</p>
-
+- 这个仓库更适合放“网站展示层”和“可发布的文档站”。
+- 如果是原始资料、模板库、项目沉淀和知识库长期归档，建议维护在 `CAFUC-SCAI-InnoVaultLib`。
+- 新增文档时，先判断它是“展示页面”还是“原始资料”，避免两个仓库职责混淆。
